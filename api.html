@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API reference | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=JetBrains+Mono:wght@400..700&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--g:#8df0c0;--p:#ff9cc2;--y:#ffd479;--b:#a9b8ff}body{background:#f1eeff;color:#201d4a;font-family:Figtree,system-ui,sans-serif}
+code,pre,select{font-family:'JetBrains Mono',monospace}
+.in{max-width:1180px;margin:auto;padding:0 20px}
+header{padding:52px 0 26px}h1{font-size:clamp(38px,5.6vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800}header p{max-width:38em;margin-top:14px;font-size:19px;color:#4b4779}
+#net{position:sticky;top:0;z-index:3;background:#ddd6ff;border-block:1px solid #c5baf7}#net svg{width:100%;height:96px}
+#net text{fill:#201d4a;font:600 13px Figtree,sans-serif;text-anchor:middle}#net .n{fill:#fff;stroke:#4a36c9;stroke-width:2;transition:fill .15s}#net .n.on{fill:#ffc94d}
+section.e{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px;padding:44px 0;border-bottom:1px solid #cfc6f5}
+h2{font-size:26px;line-height:1.2;margin-bottom:12px}.ep{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:500 16px 'JetBrains Mono',monospace;margin:14px 0}
+.ep b{background:var(--g);color:#12103a;padding:2px 10px;border-radius:5px}.ep b.post{background:var(--p)}
+.e p{color:#4b4779;max-width:34em}label{display:grid;gap:6px;margin:16px 0;font-weight:600;font-size:15px}
+select,textarea{width:100%;min-height:48px;border-radius:8px;border:1.5px solid #b3a8ee;background:#fff;padding:8px 12px;font-size:16px}
+.send{min-height:48px;padding:0 26px;border:0;border-radius:8px;background:#ffc94d;color:#201d4a;font-weight:750;font-size:17px}.send:hover{background:#ffda82}.send:active{transform:translateY(2px)}.send[disabled]{opacity:.6}
+.out{background:#201d4a;color:#fff;border-radius:10px;min-height:120px;overflow:hidden;align-self:start}
+.st{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px 18px;background:#2c2862;font:500 14px 'JetBrains Mono',monospace;color:#c9c6ee}.st b{color:var(--g)}.st b.bad{color:var(--p)}
+pre{margin:0;padding:16px 18px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.k{color:var(--b)}.s{color:var(--g)}.u{color:var(--y)}
+footer{padding:44px 0 80px}footer .l{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px;font-size:18px}
+@media(max-width:780px){section.e{grid-template-columns:minmax(0,1fr);padding:34px 0}.out{min-height:0}}
+</style></head><body>
+<div class="in"><header><h1>Abhay Narvade API</h1><p>Read-only access to a software engineer. Every request below works; the network is simulated in your browser. Send the same one twice to see Redis answer.</p><div class="cvhere" style="--cb:#4a36c9;--cc:#fff;margin-top:18px"></div></header></div>
+<div id="net"><div class="in"><svg viewBox="0 0 700 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g id="wires" stroke="#7f79cf" stroke-width="2" fill="none"></g><g id="nodes"></g><circle id="pk" r="8" fill="#4a36c9" stroke="#fff" stroke-width="2.5" opacity="0"/></svg></div></div>
+<main class="in" id="m"></main>
+<div class="in"><footer><h2>Going to production</h2><p>For anything this API can’t answer, ask me.</p><div class="l" id="l"></div></footer></div>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+$('#l').innerHTML=links();
+const strip=j=>({company:j.co,...(j.client&&{client:j.client}),title:j.title,period:j.when,summary:j.gist});
+const E=[
+{t:'Get the engineer',m:'GET',p:()=>'/me',d:'Who I am and what I am looking for.',r:()=>({name:ME.name,role:ME.role,focus:ME.focus,experience_years:'4+',location:ME.city,open_to:ME.open,current_team:'Showpad Content Hub'})},
+{t:'List experience',m:'GET',d:'Filter by company to get the details of the work.',o:[['','All companies'],...ME.jobs.map(j=>[j.id,j.co])],p:v=>'/experience'+(v?'?company='+v:''),r:v=>{const j=ME.jobs.find(j=>j.id===v);return j?{...strip(j),work:j.work.map(w=>w[0])}:{count:ME.jobs.length,results:ME.jobs.map(strip)}}},
+{t:'Get a project',m:'GET',d:'Two so far: Adhub, built with a team of three, and ProSlot, built on my own time.',o:ME.projects.map(p=>[p.id,p.name]),p:v=>'/projects/'+v,r:v=>{const p=ME.projects.find(p=>p.id===v);return{name:p.name,type:p.what,context:p.kind,summary:p.why,stack:p.stack,details:p.work.map(w=>w[0])}}},
+{t:'List skills',m:'GET',d:'One area, or all of them.',o:[['','All areas'],...ME.skills.map(s=>[s[0].toLowerCase().replace(/ /g,'-'),s[0]])],p:v=>'/skills'+(v?'?area='+v:''),r:v=>Object.fromEntries(ME.skills.filter(s=>!v||s[0].toLowerCase().replace(/ /g,'-')===v).map(s=>[s[0].toLowerCase().replace(/ /g,'_'),s[1]]))},
+{t:'Get education',m:'GET',p:()=>'/education',d:'Degree and certifications.',r:()=>({degree:ME.edu.deg,university:ME.edu.at,completed:ME.edu.when,cgpa:8.05,certifications:ME.certs})},
+{t:'Create an interview',m:'POST',p:()=>'/interviews',d:'Write a line and the response holds a link that opens it in your email app.',b:1,r:(v,b)=>({status:'draft',to:ME.email,message:b||'Hi Abhay, can we talk this week?',note:'Nothing has been sent yet. Use the link below to send it.'})}
+];
+$('#m').innerHTML=E.map((e,i)=>`<section class="e" data-i="${i}"><div><h2>${e.t}</h2><p>${esc(e.d)}</p><div class="ep"><b class="${e.m.toLowerCase()}">${e.m}</b><code>${esc(e.p(e.o?e.o[0][0]:''))}</code></div>${e.o?`<label for="q${i}">${/project/.test(e.t)?'Project':'Filter'}<select id="q${i}">${e.o.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`:''}${e.b?`<label for="q${i}">Message<textarea id="q${i}" rows="3">Hi Abhay, can we talk this week?</textarea></label>`:''}<button class="send">Send request</button></div><div class="out"><div class="st" role="status">Not sent yet</div><pre>Send the request and the response prints here.</pre></div></section>`).join('');
+const nar=innerWidth<780,P=nar?[[24,40,'You'],[122,40,'REST API'],[220,40,'Django'],[306,24,'MySQL'],[306,74,'Redis']]:[[60,40,'You'],[250,40,'REST API'],[440,40,'Django'],[610,24,'MySQL'],[610,74,'Redis']];
+$('#net svg').setAttribute('viewBox',nar?'0 0 370 96':'0 0 700 96');$('#wires').innerHTML=`<path d="M${P[0][0]} 40H${P[2][0]}L${P[3][0]} 24M${P[2][0]} 40L${P[4][0]} 74"/>`;
+$('#nodes').innerHTML=P.map(([x,y,t],i)=>`<circle class="n" cx="${x}" cy="${y}" r="11"/><text x="${x+(i>2?38:0)}" y="${i>2?y+5:y+34}">${t}</text>`).join('');
+const N=$$('#nodes .n'),pk=$('#pk');let hop=0;
+const fly=(a,b,ms)=>new Promise(r=>{const id=hop,t0=performance.now(),f=t=>{const k=clamp((t-t0)/ms,0,1),q=k*k*(3-2*k);pk.setAttribute('cx',lerp(P[a][0],P[b][0],q));pk.setAttribute('cy',lerp(P[a][1],P[b][1],q));if(k<1&&id===hop)requestAnimationFrame(f);else{N[b].classList.add('on');setTimeout(()=>N[b].classList.remove('on'),220);r()}};CALM?r():requestAnimationFrame(f)});
+const hue=s=>esc(s).replace(/(&quot;(?:(?!&quot;).)*&quot;)(\s*:)?|\b(true|false|null|\d+(?:\.\d+)?)\b/g,(m,q,c,u)=>q?(c?`<span class="k">${q}</span>${c}`:`<span class="s">${q}</span>`):`<span class="u">${u}</span>`);
+const seen=new Set,log=[];
+async function send(sec){
+ const i=+sec.dataset.i,e=E[i],q=$('#q'+i),v=e.o?q.value:'',path=e.p(v),st=$('.st',sec),pre=$('pre',sec),b=$('.send',sec),now=Date.now();
+ while(log[0]<now-6000)log.shift();log.push(now);
+ b.disabled=true;hop++;const t0=performance.now();st.textContent='Sending…';pre.textContent='';pk.setAttribute('opacity',1);
+ let code='200 OK',body,x='';
+ await fly(0,1,220);
+ if(log.length>6){code='429 Too Many Requests';x='Retry-After: 6';body={error:'rate_limited',detail:'Easy. I have handled rate limits before. Try again in a few seconds.'};await fly(1,0,220)}
+ else{await fly(1,2,200);const hit=e.m==='GET'&&seen.has(path);if(e.m==='GET')x='X-Cache: '+(hit?'HIT':'MISS');
+  if(hit){await fly(2,4,130);await fly(4,2,130)}else{await fly(2,3,380);await fly(3,2,380);seen.add(path)}
+  await fly(2,1,170);await fly(1,0,190);if(e.b)code='201 Created';body=e.r(v,e.b?q.value.trim():'')}
+ pk.setAttribute('opacity',0);st.innerHTML=`<b class="${code[0]==='4'?'bad':''}">${code}</b><span>${Math.round(performance.now()-t0)} ms</span><span>${x}</span>`;
+ const L=JSON.stringify(body,null,2).split('\n');pre.innerHTML='';for(const l of L){pre.insertAdjacentHTML('beforeend',hue(l)+'\n');await wait(16)}
+ if(e.b&&code[0]==='2')pre.insertAdjacentHTML('beforeend',`\n<a href="mailto:${ME.email}?subject=${encodeURIComponent('Interview')}&body=${encodeURIComponent(body.message)}">Open in your email app</a>`);
+ b.disabled=false}
+$('#m').onclick=e=>{const b=e.target.closest('.send');if(b)send(b.closest('section'))};
+$('#m').onchange=e=>{const s=e.target.closest('section'),x=E[s.dataset.i];if(x.o){$('.ep code',s).textContent=x.p(e.target.value);send(s)}};
+send($('section.e'));
+}
+</script></body></html>

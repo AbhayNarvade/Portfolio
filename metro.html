@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metro line | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--v:#6d2a86;--a:#00a3a8;--k:#24122e}body{background:#fff;color:var(--k);font-family:Mukta,system-ui,sans-serif}
+.hero{background:var(--v);color:#fff;position:relative;overflow:hidden;padding:0 24px;height:min(92svh,720px);min-height:560px}
+.sign{position:relative;max-width:1120px;margin:auto;padding-top:clamp(36px,8vh,84px)}h1{font-size:clamp(50px,9.4vw,132px);line-height:.92;font-weight:800;letter-spacing:-.03em}
+.sign p{font-size:clamp(19px,2vw,24px);max-width:27em;margin-top:18px;line-height:1.4}
+#tr{position:absolute;left:50%;bottom:74px;width:1500px;max-width:none;margin-left:-750px}.plat{position:absolute;left:0;right:0;bottom:0;height:74px;background:#ffcb3d;border-top:8px solid #fff;color:var(--k);display:flex;justify-content:center;align-items:center;gap:22px;font-size:32px;font-weight:800;line-height:1}
+#me{position:absolute;bottom:66px;right:max(24px,calc(50vw - 540px));height:min(68%,470px);width:auto}
+@media(max-width:700px){.hero{height:min(96svh,720px);min-height:660px}#tr{width:1050px;margin-left:-560px}#me{height:calc(100% - 372px);right:50%;translate:50% 0}.plat{font-size:26px}}
+#board{position:sticky;top:0;z-index:6;background:#17101c;color:#ffcb3d;padding:10px 16px}#board div{max-width:1120px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;font-weight:600}
+#flap{display:flex;gap:2px;overflow:hidden;font-size:clamp(17px,2.3vw,24px);height:38px}#flap i{font-style:normal;background:#2c2133;border-radius:3px;width:.86em;text-align:center;line-height:38px;flex:none;background-image:linear-gradient(#0000 48%,#17101c 48% 52%,#0000 52%)}
+#map{position:relative;max-width:1120px;margin:auto;padding:70px 24px 120px}#ln{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.stn{position:relative;width:44%;margin:0 0 110px;scroll-margin:120px}.stn.rt{margin-left:56%}
+.nm{display:inline-block;background:var(--v);color:#fff;padding:9px 18px 7px;border-radius:6px;font-weight:800;font-size:clamp(22px,2.6vw,31px);line-height:1.15}.aq .nm{background:var(--a);color:#04282a}
+.stn h3{font-size:20px;margin-top:12px}.stn .t{color:#6a5673;font-weight:600}.stn li{padding:6px 0;border-bottom:1px solid #e6dbea}
+.ride{position:relative;color:#6a5673}
+@media(max-width:760px){#map{padding:48px 18px 90px 74px}.stn,.stn.rt{width:auto;margin:0 0 76px}}
+.end{background:var(--a);color:#04282a;padding:60px 24px 80px}.end>div{max-width:1120px;margin:auto}.end h2{font-size:clamp(36px,6vw,76px);line-height:1;font-weight:800;letter-spacing:-.02em}.lk{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:20px;font-weight:600;margin-top:16px}
+.dep{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 34px;margin-top:22px}.dep b{display:block;font-weight:800}
+.sk{background:#f0e4f4;padding:60px 24px}.sk>div{max-width:1120px;margin:auto}.sk h2{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:800}
+</style></head><body>
+<section class="hero"><div class="sign"><h1>Abhay Narvade</h1><p>Software Engineer. All aboard at Pune for a ride from data entry to a 14-member product team. Scroll to drive.</p><div class="cvhere" style="--cb:#ffcb3d;--cc:#24122e;margin-top:18px"></div></div>
+<svg id="tr" viewBox="0 0 1500 240" aria-hidden="true"><g id="car"></g></svg><img id="me" src="cutout.webp" alt="Abhay Narvade on the platform, arms folded, in a maroon kurta"><div class="plat"><b lang="mr">पुणे</b><b>Pune</b></div></section>
+<div id="board"><div><span>पुढील स्टेशन<br>Next</span><span id="flap" aria-hidden="true"></span><span id="eta"></span><span class="sr" role="status" id="srx"></span></div></div>
+<section id="map"><svg id="ln" aria-hidden="true"><path id="river" fill="none" stroke="#dcf4f7" stroke-width="54" stroke-linecap="round"/><g id="trees"></g><path id="bg" fill="none" stroke="#d9c6e0" stroke-width="14" stroke-linecap="round"/><path id="fg" fill="none" stroke="#6d2a86" stroke-width="14" stroke-linecap="round"/><g id="dots"></g><g id="coach"></g></svg><div id="sts"></div></section>
+<section class="sk"><div><h2>What I carry on board</h2><div class="dep" id="sk"></div></div></section>
+<section class="end"><div><h2>Last stop: your team?</h2><p style="font-size:20px;margin-top:12px" id="op"></p><div class="lk" id="lk"></div></div></section>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+$('#lk').innerHTML=links();$('#op').textContent='Open to '+ME.open.join(', ')+'.';$('#sk').innerHTML=ME.skills.map(([a,s])=>`<p><b>${a}</b>${s.map(esc).join(', ')}</p>`).join('');
+// The big train slides into the platform.
+let c='';for(let k=0;k<3;k++){const x=k*500;c+=`<g transform="translate(${x} 0)"><path d="${k===2?'M6 30H380Q470 34 492 150V200H6Z':k===0?'M0 200V44Q0 30 14 30H494V200Z':'M6 30H494V200H6Z'}" fill="#f7f3f9"/><rect x="${k?6:0}" y="150" width="${k===2?486:490}" height="22" fill="#00a3a8"/><rect x="6" y="176" width="484" height="10" fill="#ffcb3d"/>${[30,190,350].map((w,i)=>k===2&&i===2?'<path d="M372 58H398Q440 64 456 128H372Z" fill="#2b1836"/>':`<rect x="${w}" y="56" width="104" height="74" rx="9" fill="#2b1836"/>`).join('')}${[142,302].map(d=>`<rect x="${d}" y="48" width="40" height="142" rx="4" fill="#dfd2e6" stroke="#b79fc4" stroke-width="2"/><path d="M${d+20} 48V190" stroke="#b79fc4" stroke-width="2"/><rect x="${d+5}" y="60" width="11" height="52" fill="#2b1836"/><rect x="${d+24}" y="60" width="11" height="52" fill="#2b1836"/>`).join('')}<rect x="50" y="200" width="110" height="24" rx="8" fill="#17101c"/><rect x="340" y="200" width="110" height="24" rx="8" fill="#17101c"/></g>`}
+$('#car').innerHTML=c;
+if(!CALM)$('#car').animate([{transform:'translateX(-1700px)'},{transform:'translateX(0)'}],{duration:2600,easing:'cubic-bezier(.1,.7,.2,1)',fill:'backwards'});
+const by=i=>ME.jobs.find(j=>j.id===i),J=j=>({n:j.short,h:j.title+(j.client?', for '+j.client:''),t:j.when,l:j.work.map(w=>w[0]),r:span(months(j))});
+const pst=(p,r)=>({n:p.name,h:p.what,t:p.kind,l:p.work.map(w=>w[0]),r,a:1});
+const S=[J(by('exela')),J(by('smc')),pst(ME.projects[0],'Project stop'),{n:'BCA degree',h:ME.edu.deg,t:ME.edu.when,l:[ME.edu.at+', '+ME.edu.grade,'Certified in '+ME.certs.join(' and ')],r:'Interchange',a:1},J(by('ergobite')),{...J(by('prescient')),r:'You are here'},pst(ME.projects[1],'Project stop')];
+$('#sts').innerHTML=S.map((s,i)=>`<article class="stn ${i%2?'rt':''} ${s.a?'aq':''}"><h2 class="nm">${esc(s.n)}</h2><h3>${esc(s.h)}</h3><p class="t">${esc(s.t)}</p><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+const map=$('#map'),bg=$('#bg'),fg=$('#fg'),st=$$('.stn');let Y=[],LEN=0,tab=[];
+function lay(){const w=map.clientWidth,ph=innerWidth<=760,X=i=>ph?36+(i%2?8:-8):w/2+(i%2?34:-34);Y=st.map(s=>s.offsetTop+26);const H=map.clientHeight;
+ let d=`M${X(1)} 0`,px=X(1),py=0;Y.forEach((y,i)=>{const x=X(i),m=(py+y)/2;d+=`C${px} ${m} ${x} ${m} ${x} ${y}`;const y2=y+Math.min(120,(Y[i+1]||H)-y-60);d+=`L${x} ${y2}`;px=x;py=y2});d+=`L${px} ${H}`;bg.setAttribute('d',d);fg.setAttribute('d',d);LEN=bg.getTotalLength();fg.style.strokeDasharray=LEN;
+ tab=Array.from({length:401},(_,i)=>bg.getPointAtLength(LEN*i/400).y);
+ $('#river').setAttribute('d',`M-400 ${Y[1]+90}C${w*.2} ${Y[1]-60} ${w*.45} ${Y[1]+260} ${w*.7} ${Y[2]-120}S${w} ${Y[2]+60} ${w+500} ${Y[2]-90}M-400 ${Y[4]+240}C${w*.3} ${Y[4]+60} ${w*.6} ${Y[4]+420} ${w+500} ${Y[4]+250}`);
+ $('#dots').innerHTML=Y.map((y,i)=>`<g><path d="M${X(i)} ${y}H${ph?74:i%2?w*.56:w*.44}" stroke="${S[i].a?'#00a3a8':'#6d2a86'}" stroke-width="6"/><circle cx="${X(i)}" cy="${y}" r="15" fill="#fff" stroke="${S[i].a?'#00a3a8':'#24122e'}" stroke-width="7"/></g>`).join('');
+ $('#trees').innerHTML=ph?'':Array.from({length:44},(_,i)=>{const s=i%S.length,x=(s%2?.03:.6)*w+((i*97)%37)/100*w,y=Y[s]+((i*61)%300)+10;return`<circle cx="${x}" cy="${y}" r="${9+i%4*4}" fill="${i%3?'#dcf0cf':'#c9e6b8'}"/>`}).join('')}
+const co=$('#coach');co.innerHTML=[0,1,2].map(i=>`<g class="c"><rect x="-15" y="-27" width="30" height="54" rx="${i?6:12}" fill="${i?'#f7f3f9':'#ffcb3d'}" stroke="#24122e" stroke-width="4"/><rect x="-8" y="${i?-17:4}" width="16" height="${i?34:12}" rx="3" fill="#24122e"/></g>`).join('');const cs=$$('.c',co);
+let pos=0,cur=-1;const at=y=>{let i=tab.findIndex(v=>v>=y);if(i<0)i=400;const a=tab[i-1]??0,b=tab[i];return LEN*(i-(i&&b>a?(b-y)/(b-a):0))/400};
+loop(map,()=>{const top=map.getBoundingClientRect().top,want=clamp(at(innerHeight*.56-top),0,LEN);pos=CALM?want:lerp(pos,want,.12);fg.style.strokeDashoffset=LEN-pos;
+ cs.forEach((g,i)=>{const p=Math.max(1,pos-i*60),a=bg.getPointAtLength(p),b=bg.getPointAtLength(Math.max(0,p-6)),r=Math.atan2(a.y-b.y,a.x-b.x)*57.3-90;g.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${r})`);g.style.opacity=pos-i*60>0?1:0});
+ const y=bg.getPointAtLength(pos).y;let n=Y.findIndex(v=>v>y-40);if(n<0)n=S.length;if(n!==cur){cur=n;say(n)}});
+const flap=$('#flap'),AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ';let fj=0;
+async function say(n){const t=S[n]?S[n].n:'Your team',me=++fj;$('#eta').textContent=S[n]?S[n].r:'?';$('#srx').textContent='Next station: '+t;const fit=innerWidth<700?14:24,T=(t.length>fit?t.split(' ')[0]==='Social'?'SM CHANAKYA':t:t).toUpperCase().slice(0,fit).padEnd(fit);if(flap.children.length!==fit)flap.innerHTML='<i> </i>'.repeat(fit);const I=[...flap.children];
+ for(let k=0;k<11;k++){if(me!==fj)return;I.forEach((e,i)=>{const done=k>4+i*.35||CALM;e.textContent=done?T[i]:AB[Math.random()*AB.length|0]});if(CALM)break;await wait(48)}I.forEach((e,i)=>e.textContent=T[i])}
+lay();new ResizeObserver(lay).observe(map);document.fonts.ready.then(lay);
+}
+</script></body></html>

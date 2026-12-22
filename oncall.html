@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>On call | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--n:#2c1246;--r:#ff5277;--y:#ffd447;--c:#43d9b8}body{background:#4b1d6b;color:#fff;font:400 19px/1.45 'Pixelify Sans',monospace;font-variant-ligatures:none}
+.in{max-width:1080px;margin:auto;padding:0 16px}header{padding:30px 0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 30px}h1{font-size:clamp(40px,7vw,80px);line-height:.9;font-weight:700}header p{max-width:25em}
+#cab{background:var(--n);padding:12px;border:6px solid #1a0a2b;position:relative}#g{width:100%;image-rendering:pixelated;touch-action:pan-y;cursor:none;background:#1a0a2b}
+#hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding:2px 2px 10px;font-size:20px}#hud span:first-child{color:var(--y)}#hp{color:var(--r);letter-spacing:3px}
+#ov{position:absolute;inset:54px 12px 12px;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;background:#1a0a2bd9;padding:16px}#ov[hidden]{display:none}#ov h2{font-size:clamp(30px,5vw,52px);line-height:1}#ov p{max-width:25em}
+button.p{min-height:54px;padding:0 28px;border:0;background:var(--y);color:#2c1246;font-size:24px;font-weight:700;box-shadow:0 6px 0 #b8860b}button.p:active{transform:translateY(5px);box-shadow:0 1px 0 #b8860b}
+#mu{border:0;background:none;min-height:44px;padding:0 8px;margin:-8px 0;text-decoration:underline}
+.sv{padding:52px 0 30px}.sv h2,.ct h2{font-size:clamp(32px,5vw,54px);line-height:1;margin-bottom:8px}
+.gd{columns:2;column-gap:14px;margin-top:22px}.gd article{break-inside:avoid;margin-bottom:14px;background:var(--n);border:4px solid #1a0a2b;padding:18px 20px;font-family:system-ui,sans-serif;font-size:16px}.gd h3{font:700 25px/1.1 'Pixelify Sans';display:flex;justify-content:space-between;gap:10px}.gd h3 i{font-style:normal;color:#7b559c;font-size:19px;flex:none}.gd .lit{border-color:var(--y)}.gd .lit i{color:var(--y)}.gd .t{color:var(--c);margin:4px 0 6px}.gd li{padding:4px 0}
+@media(max-width:760px){.gd{columns:1}#fx{display:none}#hud{font-size:17px;flex-wrap:nowrap;align-items:center}#hud>*{white-space:nowrap}#mu{padding:0}}
+.ct{background:var(--r);color:#2c0716;padding:46px 0 64px}.lk{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:22px}
+</style></head><body><div class="in"><header><h1>Abhay Narvade</h1><p>Software Engineer. I fix three to five production escalations a month. Your turn.</p><div class="cvhere" style="--cb:#ffd447;--cc:#2c1246;"></div></header>
+<div id="cab"><div id="hud"><span id="mo">Month 1</span><span id="fx">0 fixed</span><span id="hp" aria-label="Uptime"></span><button id="mu" aria-pressed="false">Sound on</button></div><canvas id="g" role="img" aria-label="Game: move the engineer to catch falling bugs"></canvas>
+<div id="ov"><h2 id="oh">On call</h2><p id="op">Bugs are dropping out of the servers. Move with your finger, mouse or arrow keys and catch them before they hit production. Chai slows time.</p><button class="p" id="st">Start shift</button></div></div>
+<section class="sv"><h2>Save file</h2><p>Clear a month to star a chapter. Everything is readable without playing.</p><div class="gd" id="gd"></div></section></div>
+<section class="ct"><div class="in"><h2>Page me</h2><div class="lk" id="lk"></div></div></section>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+$('#lk').innerHTML=links();const J=ME.jobs,ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const pj=p=>['Project: '+p.name,p.what+'. '+p.kind+'.',p.work.map(w=>w[0])];const CH=[[J[3].short,J[3].title+', '+J[3].when,J[3].work.map(w=>w[0])],[J[2].short,J[2].title+', '+J[2].when,J[2].work.map(w=>w[0])],pj(ME.projects[0]),['Degree',ME.edu.deg,[ME.edu.at+', '+ME.edu.when+', '+ME.edu.grade,'Certifications: '+ME.certs.join(', ')]],[J[1].short,J[1].title+', '+J[1].when,J[1].work.map(w=>w[0])],[J[0].short+' for '+J[0].client,J[0].title+', '+J[0].when,J[0].work.map(w=>w[0])],pj(ME.projects[1]),['Inventory','Skills',ME.skills.map(([a,s])=>a+': '+s.join(', '))]];
+$('#gd').innerHTML=CH.map(([a,b,c])=>`<article><h3>${esc(a)}<i>☆</i></h3><p class="t">${esc(b)}</p>${ul(c)}</article>`).join('');
+const PAL={k:'#1a0a2b',h:'#14101f',s:'#c98a5e',d:'#a86c45',g:'#ffd447',m:'#8c1f47',n:'#5f1331',w:'#fff',b:'#2b3f8f',r:'#ff5277',e:'#ff9f43',o:'#7a3b12',c:'#43d9b8',p:'#b06be0',v:'#6d8f2f'};
+const SP={dev:['....hhhhhhh.....','...hhhhhhhhhh...','..hhhhhhhhhhh...','..hhssssssshh...','..hsssssssssh...','..shhhsshhhs....','..sswksswkss....','..ssssssssss....','..sssshhhssss...','...shhwwwhhs....','....sssssss.....','...mmsssssmm....','..mmmmmgmmmmm...','.mmgmmmgmmmgmm..','.mmmmmmgmmmmmm..','.smmgmmmmmgmms..','.ssmmmmmmmmmss..','...mmgmmmgmm....','...nnnnnnnnn....','...bbbb.bbbb....','...kkk...kkk....'],
+bug:['.r......r.','..r.rr.r..','..rrrrrr..','.rrkrrkrr.','rrrrrrrrrr','r.rrkkrr.r','.rrrrrrrr.','r.rrrrrr.r','r..rrrr..r'],bug2:['..p....p..','p..pppp..p','.pppppppp.','ppwkppwkpp','.pppppppp.','ppppkkpppp','.pppppppp.','p.pp..pp.p'],chai:['..w..w....','...w..w...','eeeeeeee..','wooooooww.','wooooooo.w','wooooooo.w','wooooooww.','.woooow...','..wwww....']};
+const bake=a=>{const c=document.createElement('canvas');c.width=a[0].length;c.height=a.length;const x=c.getContext('2d');a.forEach((r,y)=>[...r].forEach((k,i)=>{if(PAL[k]){x.fillStyle=PAL[k];x.fillRect(i,y,1,1)}}));return c};const S={};for(const k in SP)S[k]=bake(SP[k]);
+const cv=$('#g'),g=cv.getContext('2d');let W,H;const size=()=>{const n=innerWidth<700;W=n?180:300;H=n?210:150;cv.width=W;cv.height=H;cv.style.aspectRatio=W+'/'+H};size();addEventListener('resize',size);
+let run=false,x=150,tx=150,face=1,it=[],fx=[],pt=[],mo=1,got=0,need=3,tot=0,hp=5,sp=0,slow=0,shake=0,step=0;x=tx=W/2;
+const FIX=['Query batched','Cache warmed','Null checked','Retry added','JOIN added','Index used','Lock released','Shipped'];
+let ac,snd=false;const beep=(f,d=.08,ty='square')=>{if(!snd)return;const t=ac.currentTime,o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);a.gain.setValueAtTime(.07,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)};
+$('#mu').onclick=e=>{snd=!snd;if(snd){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();beep(520)}e.target.textContent=snd?'Sound off':'Sound on';e.target.setAttribute('aria-pressed',snd)};
+const hud=()=>{$('#mo').textContent='Month '+mo+': '+got+' of '+need;$('#fx').textContent=tot+' fixed';$('#hp').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(5-Math.max(0,hp));$('#hp').setAttribute('aria-label','Uptime '+hp+' of 5')};hud();
+const over=(h,p,b)=>{run=false;$('#oh').textContent=h;$('#op').textContent=p;$('#st').textContent=b;$('#ov').hidden=false;cv.style.cursor='auto';$('#st').focus({preventScroll:true})};
+$('#st').onclick=()=>{if(hp<=0||mo>CH.length){mo=1;tot=0;hp=5}got=0;need=[3,4,5,4,5,3,4,5][mo-1];it=[];fx=[];slow=0;sp=.4;run=true;$('#ov').hidden=true;cv.style.cursor='none';hud()};
+const key={};addEventListener('keydown',e=>{if(/^(Arrow(Left|Right)|a|d)$/i.test(e.key)){key[e.key.toLowerCase()]=1;if(run)e.preventDefault()}});addEventListener('keyup',e=>delete key[e.key.toLowerCase()]);
+const mv=e=>{const b=cv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*W};cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+const racks=()=>W<200?[8,66,124]:[14,72,130,188,246];
+function upd(dt){
+ const s=slow>0?.42:1;slow-=dt;if(key.arrowleft||key.a)tx=x-60*dt*3;if(key.arrowright||key.d)tx=x+60*dt*3;tx=clamp(tx,9,W-9);const vx=clamp(tx-x,-230*dt,230*dt);if(Math.abs(vx)>.2){face=vx>0?1:-1;step+=dt*14}else step=0;x+=vx;
+ if(!run)return;sp-=dt*s;if(sp<=0&&it.length<4+mo/2){sp=Math.max(.5,1.35-mo*.11);const R=racks(),c=Math.random()<.09;it.push({k:c?'chai':Math.random()<.5?'bug':'bug2',x:R[Math.random()*R.length|0]+20,y:44,v:28+mo*5+Math.random()*12,w:Math.random()*7,a:c?8:12+mo*2})}
+ for(const b of it){b.y+=b.v*dt*s;b.w+=dt*3*s;b.px=clamp(b.x+Math.sin(b.w)*b.a,8,W-8);
+  if(b.y>H-40&&b.y<H-14&&Math.abs(b.px-x)<15){b.dead=1;if(b.k==='chai'){slow=4;fx.push({t:'Chai break',x:b.px,y:b.y,l:1.2,c:'#ff9f43'});beep(330,.2,'triangle')}else{got++;tot++;beep(480+got*70);fx.push({t:FIX[Math.random()*FIX.length|0],x:b.px,y:b.y,l:1.1,c:'#43d9b8'});for(let i=0;i<9;i++)pt.push({x:b.px,y:b.y,u:(Math.random()-.5)*110,v:-Math.random()*90,l:.5,c:b.k==='bug'?'#ff5277':'#b06be0'})}hud()}
+  else if(b.y>H-12){b.dead=1;if(b.k!=='chai'){hp--;shake=.35;beep(130,.25,'sawtooth');fx.push({t:'500',x:b.px,y:H-20,l:1,c:'#ff5277'});hud()}}}
+ it=it.filter(b=>!b.dead);
+ if(hp<=0)return over('Production is down','You fixed '+tot+'. It happens to everyone; the next shift starts fresh.','New shift');
+ if(got>=need){const c=$$('#gd article')[mo-1];c.classList.add('lit');$('i',c).textContent='★';beep(700,.3);const n=CH[mo-1][0];mo++;got=0;need=[3,4,5,4,5,3,4,5][mo-1]||5;hp=Math.min(5,hp+1);hud();if(mo>CH.length)over('Eight months, zero outages','You starred every chapter and fixed '+tot+' bugs. We should work together.','Play again');else over('Month closed','You starred “'+n+'” in the save file below.','Next month')}}
+function draw(t){
+ g.save();if(shake>0)g.translate((Math.random()-.5)*4|0,(Math.random()-.5)*4|0);g.fillStyle='#2c1246';g.fillRect(-4,-4,W+8,H+8);g.fillStyle='#371858';for(let y=0;y<H;y+=12)for(let i=(y/12%2)*12;i<W;i+=24)g.fillRect(i,y,11,11);
+ for(const r of racks()){g.fillStyle='#1a0a2b';g.fillRect(r,4,40,40);g.fillStyle='#5b3a7d';g.fillRect(r+2,6,36,36);for(let i=0;i<4;i++){g.fillStyle='#1a0a2b';g.fillRect(r+4,8+i*8,32,6);for(let k=0;k<5;k++){g.fillStyle=(Math.sin(t*(2+k)+r+i*3)>.1)?(k===4&&run?'#ff5277':'#43d9b8'):'#3c2458';g.fillRect(r+6+k*4,10+i*8,2,2)}}g.fillStyle='#1a0a2b';g.fillRect(r+13,41,14,5)}
+ g.fillStyle='#43d9b8';g.fillRect(-4,H-10,W+8,14);g.fillStyle='#1f9c80';for(let i=0;i<W;i+=10)g.fillRect(i,H-10,5,3);g.fillStyle='#1a0a2b';g.font='700 8px "Pixelify Sans"';g.textAlign='center';g.fillText('PRODUCTION',W/2,H-1.5);
+ for(const b of it){const s=S[b.k];g.drawImage(s,(b.px??b.x)-5|0,(b.y|0)-5+(b.k==='chai'?0:Math.sin(b.w*4)>0?1:0))}
+ const y=H-31+(step%2>1?-1:0);g.save();g.translate(x|0,y);if(face<0)g.scale(-1,1);g.drawImage(S.dev,-8,0);g.fillStyle='#ffd447';g.fillRect(7,-4,1,18);g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(2.5,-9.5,11,6);g.fillStyle='#ffffff55';g.fillRect(3,-9,10,5);g.restore();
+ for(const p of pt){g.fillStyle=p.c;g.fillRect(p.x|0,p.y|0,2,2)}g.font='700 9px "Pixelify Sans"';for(const f of fx){g.fillStyle=f.c;const w=g.measureText(f.t).width/2;g.fillText(f.t,clamp(f.x,w+3,W-w-3)|0,f.y|0)}
+ if(slow>0){g.fillStyle='#ff9f4322';g.fillRect(0,0,W,H)}g.restore()}
+g.imageSmoothingEnabled=false;loop(cv,(dt,t)=>{upd(dt);shake-=dt;for(const p of pt){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=260*dt;p.l-=dt}pt=pt.filter(p=>p.l>0);for(const f of fx){f.y-=20*dt;f.l-=dt}fx=fx.filter(f=>f.l>0);draw(t)});
+}
+</script></body></html>

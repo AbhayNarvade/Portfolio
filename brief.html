@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The brief | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--b:#2b3f8f;--k:#14172a}body{background:#fff;color:var(--k);font-family:'Schibsted Grotesk',system-ui,sans-serif}
+header{background:#c9ecdc;color:var(--k);display:grid;grid-template-columns:minmax(0,1fr) min(40%,430px);align-items:end;gap:24px;padding:0 max(24px,calc(50vw - 560px));overflow:hidden;padding-top:22px}
+header img{width:100%;height:clamp(230px,34vw,440px);object-fit:cover;object-position:top;align-self:end}
+.id{padding:56px 0 48px}h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:750}
+.id p{font-size:clamp(18px,1.8vw,22px);margin-top:14px;max-width:30em}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px;font-weight:600}.links a{padding:8px 0}
+main{max-width:1120px;margin:auto;padding:0 24px 96px}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;line-height:1.1}
+.ask{padding:48px 0 28px}.ask p{margin:8px 0 18px;max-width:38em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--b);background:#fff;color:var(--b);font-weight:600;transition:background .15s}
+.chips button:hover{background:#e8ebfa}.chips button[aria-pressed=true]{background:var(--b);color:#fff}
+#found{position:sticky;top:0;z-index:2;background:#ffd84a;color:var(--k);display:none;align-items:center;gap:12px;margin:0 -24px;padding:6px 24px;font-weight:600}
+#found.on{display:flex}#found span{flex:1}#found button{min-height:44px;border:0;background:none;text-decoration:underline;font-weight:700}
+article{display:grid;grid-template-columns:240px minmax(0,1fr);gap:8px 40px;padding:32px 0;border-top:2px solid var(--k)}
+article h3{font-size:22px;line-height:1.2}article .m{color:#4c5270}article li{padding:7px 12px;margin:0 -12px;border-radius:6px;transition:opacity .25s,background .25s;scroll-margin:80px}
+.lit li,.lit .m2{opacity:.28}.lit li.hit{opacity:1;background:#fff3bf}
+.sk{display:grid;grid-template-columns:240px minmax(0,1fr);gap:4px 40px}.sk dt{font-weight:700;padding-top:8px}.sk dd{padding-top:8px}
+@media(max-width:720px){article,.sk{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:minmax(0,1fr) 44%;gap:0;padding:18px 0 0 20px}header img{height:240px}header>.links{grid-column:1/-1;margin:0 0 0 -20px;padding:8px 20px;background:#b3e0cc;position:relative}.id{padding:36px 0 28px}main{padding:0 20px 72px}#found{margin:0 -20px;padding:6px 20px}.sk dd{padding-top:0}}
+</style></head><body>
+<header><div class="id"><h1>Abhay Narvade</h1><p id="r"></p><div class="links" id="l"></div></div><img src="cutout.webp" alt="Abhay Narvade, arms folded, in a maroon kurta"></header>
+<main>
+<section class="ask"><h2>What are you hiring for?</h2><p id="ab"></p><div class="chips" id="chips"></div></section>
+<div id="found" role="status"><span></span><button id="nx">Next</button><button id="cl">Clear</button></div>
+<div id="work"></div>
+<section style="border-top:2px solid;padding-top:32px"><h2 style="margin-bottom:12px">Everything I work with</h2><dl class="sk" id="sk"></dl></section>
+</main>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+$('#r').textContent=ME.role+' in Pune. '+ME.focus+'.';$('#l').innerHTML=links();if(innerWidth<=720)$('header').append($('#l'));
+$('#ab').textContent=ME.about+' Pick a skill and the lines that prove it light up.';
+const li=w=>w.map(([t,g])=>`<li data-t="${esc(g.join('|'))}">${esc(t)}</li>`).join('');
+$('#work').innerHTML=[ME.jobs[0],ME.jobs[1],ME.jobs[2]].map(j=>`<article><div><h3>${esc(j.co)}</h3><p class="m">${esc(j.title)}${j.client?', for '+esc(j.client):''}</p><p class="m">${j.when}</p></div><ul>${li(j.work)}</ul></article>`).join('')
++ME.projects.map(p=>`<article><div><h3>${p.name}</h3><p class="m">${p.what}</p><p class="m">${p.kind}</p></div><ul>${li(p.work)}</ul></article>`).join('')
++[ME.jobs[3]].map(j=>`<article><div><h3>${esc(j.co)}</h3><p class="m">${esc(j.title)}</p><p class="m">${j.when}</p></div><ul>${li(j.work)}</ul></article>`).join('')
++`<article><div><h3>Education</h3></div><ul><li>${ME.edu.deg}, ${ME.edu.at}, ${ME.edu.when}. ${ME.edu.grade}.</li><li>Certifications: ${ME.certs.join(', ')}.</li></ul></article>`;
+$('#sk').innerHTML=ME.skills.map(([a,s])=>`<dt>${a}</dt><dd>${s.map(esc).join(', ')}</dd>`).join('');
+const all=$$('#work li'),cnt={};all.forEach(e=>e.dataset.t&&e.dataset.t.split('|').forEach(t=>cnt[t]=(cnt[t]||0)+1));
+const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);$('#chips').innerHTML=keys.map(k=>`<button aria-pressed="false">${esc(k)}</button>`).join('');
+let hits=[],at=0;const go=i=>{at=(i+hits.length)%hits.length;hits[at].scrollIntoView({block:'center',behavior:CALM?'auto':'smooth'})};
+const set=k=>{hits=k?all.filter(e=>(e.dataset.t||'').split('|').includes(k)):[];all.forEach(e=>e.classList.toggle('hit',hits.includes(e)));$('#work').classList.toggle('lit',!!k);
+ $$('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));$('#found').classList.toggle('on',!!k);if(k)$('#found span').textContent=k+': '+hits.length+(hits.length>1?' places':' place');at=-1};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)set(b.getAttribute('aria-pressed')==='true'?'':b.textContent)};$('#nx').onclick=()=>go(at+1);$('#cl').onclick=()=>set('');
+}
+</script></body></html>

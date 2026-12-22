@@ -1,285 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhay Narvade, Software Engineer</title>
+<meta name="claude:search" content="Portfolio of Abhay Narvade, a Python backend and full stack software engineer in Pune. A light, colourful front page with a résumé download opens onto eighteen portfolio designs of the same work: a company-style profile, a one-page brief, bento tiles, a magazine, a career dashboard, system diagrams, a pitch deck, a desktop, a 3D container port, a metro line, SQL, API docs and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a1c45'/%3E%3Cpath d='M8 24L16 7l8 17M11 18h10' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--ink:#14213d;--soft:#46536b;--sky:#cfe3ff;--sun:#ffc94d;--plum:#8a1c45;color-scheme:light}
+body{background:#fff;color:var(--ink);font:400 18px/1.5 'Anek Latin',system-ui,sans-serif}
+h1,h2,h3{font-weight:650;letter-spacing:-.03em;line-height:1;text-wrap:balance}h2{font-size:clamp(36px,4.4vw,62px)}
+.in{max-width:1280px;margin:auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:2px 26px 0;border-radius:10px;border:0;background:var(--plum);color:#fff;font-weight:600;font-size:19px;text-decoration:none;transition:background .15s}.btn:hover{background:#6d1235}.btn:active{transform:translateY(1px)}
+.btn.g{background:#fff;color:var(--ink)}.btn.g:hover{background:#f2f6fd}.btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:-3px}
+@media(max-width:760px){.in{padding:0 20px}}
+</style></head><body>
+<main id="home">
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);grid-template-rows:auto 1fr;min-height:min(100svh,820px)}
+nav.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:550;position:relative;z-index:2}nav.top div{display:flex;gap:28px;align-items:center}nav.top a:not(.btn){text-decoration:none;padding:8px 0}nav.top a:not(.btn):hover{text-decoration:underline}nav .btn{min-height:46px;font-size:17px;padding:2px 20px 0}
+.say{align-self:center;padding:10px 0 70px;position:relative;z-index:1}
+h1{font-size:clamp(62px,8.4vw,132px);line-height:.86;letter-spacing:-.045em}
+.role{font-size:clamp(21px,2vw,28px);font-weight:600;line-height:1.25;margin-top:26px}.say .p{margin-top:10px;font-size:20px;max-width:27em;color:#2b3a57}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fig{position:relative;align-self:end;height:100%;min-height:420px}
+.sunny{position:absolute;left:50%;bottom:-14%;width:min(116%,640px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:var(--sun)}
+.fig img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:min(100%,680px);width:auto;max-width:none}
+.bit{position:absolute;border-radius:12px;background:#fff;padding:12px 16px;font-weight:600;font-size:16px;line-height:1.2;will-change:transform}.bit i{display:block;font-style:normal;font-weight:450;color:var(--soft);font-size:15px}
+.b1{left:-6%;top:44%}.b2{right:-3%;top:26%}.b3{right:-2%;bottom:9%}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;display:block}nav.top{padding:12px 0;font-size:17px}nav.top div{gap:16px}nav.top .x,nav.top .btn svg{display:none}.say{padding:14px 0 0}h1{font-size:clamp(58px,18.6vw,130px)}.role{margin-top:16px}.say .p{font-size:18px;margin-top:6px}.act{margin-top:20px}.act .btn{flex:1 1 160px;padding:2px 12px 0;font-size:18px}
+.fig{height:104vw;max-height:560px;min-height:0;margin-top:22px}.sunny{width:min(98%,520px);bottom:-9%}.b1{left:-2%;top:62%}.b2{right:-2%;top:12%}.b3{right:0;bottom:7%}.bit{padding:9px 13px;font-size:15px}.bit i{font-size:14px}}
+</style>
+<section class="hero" id="top"><div class="in">
+  <nav class="top" aria-label="Main"><div><a href="#designs">Designs</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div><div><span class="x" id="lk" style="display:contents"></span><a class="btn cv" href="#resume">Résumé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></a></div></nav>
+  <div class="say"><h1>Abhay Narvade</h1><p class="role">Software Engineer in Pune.<br>Python backend and full stack.</p>
+    <p class="p">I build production web applications with Python, Django and React. Right now that is Showpad’s Content Hub.</p>
+    <div class="act"><a class="btn cv" href="#resume">Download résumé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></a><a class="btn g" href="#designs">See the designs</a></div></div>
+  <div class="fig" id="fig"><span class="sunny"></span><img src="cutout.webp" alt="Abhay Narvade, arms folded, in a maroon sequinned kurta" fetchpriority="high">
+    <span class="bit b2">4+ years<i>in production code</i></span><span class="bit b3">3–5 a month<i>escalations resolved</i></span><span class="bit b1">Adhub, ProSlot<i>my projects</i></span></div>
+</div></section>
+<style>
+.pick{padding:84px 0 30px}.pick .hd{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:end;margin-bottom:34px}.pick p.s{font-size:20px;color:var(--soft);max-width:33em;margin-top:12px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.four a{display:flex;flex-direction:column;text-decoration:none;border-radius:16px;padding:22px 22px 0;overflow:hidden;min-height:330px}
+.four b{font-size:25px;font-weight:650;letter-spacing:-.02em;line-height:1.08}.four i{font-style:normal;line-height:1.35;margin:8px 0 20px}.four img{margin:auto 0 0;width:112%;max-width:none;height:172px;object-fit:cover;object-position:top left;border-radius:8px 8px 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.four a:hover img{transform:translateY(-8px)}
+.four li:nth-child(1) a{background:#ffd6df}.four li:nth-child(2) a{background:#ffe59a}.four li:nth-child(3) a{background:#cdeedd}.four li:nth-child(4) a{background:#dcd3ff}
+#designs{padding:64px 0 92px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}.bar button{min-height:46px;padding:2px 20px 0;border-radius:99px;border:1.5px solid var(--ink);background:#fff;font-weight:550}.bar button:hover{background:#eef4ff}.bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 30px}.gal a{display:block;text-decoration:none}.gal li[hidden]{display:none}
+.sh{display:block;overflow:hidden;border-radius:12px;background:var(--c);aspect-ratio:16/10;position:relative}.sh::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px #14213d24}
+.sh img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.gal a:hover .sh img{transform:scale(1.035)}
+.gal b{display:block;font-size:25px;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin-top:17px}.gal p{color:var(--soft);margin-top:5px;line-height:1.4;max-width:29em}
+a:focus-visible{outline-offset:6px}
+@media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pick{padding:54px 0 10px}.pick .hd{margin-bottom:24px}.four{gap:12px}.four a{padding:16px 16px 0;min-height:250px}.four b{font-size:20px}.four i{font-size:16px;margin:5px 0 14px}.four img{height:104px}#designs{padding:46px 0 64px}.gal{grid-template-columns:minmax(0,1fr);gap:34px}.gal .sh{aspect-ratio:4/3}
+.bar{flex-wrap:nowrap;overflow-x:auto;margin:20px -20px 24px;padding:0 20px 4px;scrollbar-width:none}.bar button{flex:none}}
+</style>
+<section class="pick"><div class="in"><div class="hd"><div><h2>What brings you here?</h2><p class="s">I designed my portfolio eighteen ways. The facts are the same in every one, so start with the one that suits you.</p></div><button class="btn" id="pick">Surprise me</button></div><ul class="four" id="four"></ul></div></section>
+<section id="designs"><div class="in"><h2>All eighteen</h2><div class="bar" id="bar-f" role="group" aria-label="Filter designs"></div><ul class="gal" id="gal"></ul></div></section>
+<style>
+#projects{background:#fff2c9;padding:88px 0}.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:36px}.pj article{background:#fff;border-radius:18px;padding:38px 38px 32px;display:flex;flex-direction:column}.pj h3{font-size:clamp(46px,5.4vw,76px);letter-spacing:-.045em;color:var(--plum)}.pj .w{font-size:23px;font-weight:600;line-height:1.22;margin-top:14px}.pj .k{color:var(--soft);margin-top:4px}.pj ul{margin:20px 0 24px}.pj li{padding:11px 0;border-top:1px solid #e3e6ec;line-height:1.4}.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.tg span{background:#eaf1fd;border-radius:7px;padding:5px 12px 3px;font-weight:550;font-size:16px}
+#experience{padding:92px 0}#ex{margin-top:32px}#ex li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,6fr);gap:6px 32px;padding:26px 0;border-top:1.5px solid var(--ink);align-items:baseline}#ex .w{font-weight:600;color:var(--plum)}#ex h3{font-size:27px;line-height:1.1}#ex .r{color:var(--soft)}#ex li>p:last-child{font-size:19px}
+.two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px;padding-top:36px;border-top:1.5px solid var(--ink)}.two b{display:block;font-weight:650;font-size:20px}.two p{color:var(--soft);line-height:1.42}
+.foot{background:var(--sky);padding:84px 0 68px}.foot .big{display:inline-block;font-size:clamp(21px,4.3vw,58px);font-weight:600;letter-spacing:-.03em;margin:20px 0 26px;text-decoration-thickness:2px}.fl{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-weight:550}.foot p{margin-top:18px;color:#2b3a57}
+@media(max-width:900px){#projects,#experience{padding:60px 0}.pj{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}.pj article{padding:26px 22px 22px}.pj .w{font-size:21px}#ex li{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{padding:58px 0}}
+</style>
+<section id="projects"><div class="in"><h2>Projects</h2><div class="pj" id="pj"></div></div></section>
+<section id="experience"><div class="in"><h2>Experience</h2><ul id="ex"></ul><div class="two" id="two"></div></div></section>
+<footer class="foot"><div class="in"><h2>Let’s talk</h2><a class="big" id="mail"></a><div class="fl"><a class="btn cv" href="#resume">Download résumé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></a><span id="lk2" style="display:contents"></span></div><p id="open"></p></div></footer>
+</main>
+<style>
+#stage{position:fixed;inset:0;display:none;grid-template-rows:56px 1fr;background:#fff;z-index:5}#stage.on{display:grid}
+#bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;border-bottom:1px solid #14213d2e}#bar>div{display:flex;align-items:center;gap:2px}#bar>:last-child{justify-self:end}
+#bar button{display:inline-flex;align-items:center;gap:7px;height:44px;min-width:44px;justify-content:center;border:0;background:none;font-weight:550;border-radius:8px;padding:2px 10px 0}#bar button:hover{background:#eaf1fd}#bar strong{font-weight:650;font-size:19px;min-width:6.6em;text-align:center}
+#bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:-2px}#bar .btn{min-height:42px;font-size:17px;padding:2px 16px 0;gap:8px}#bar .btn svg{width:17px;height:17px}
+#stage iframe{width:100%;height:100%;border:0}#veil{position:fixed;inset:0;z-index:9;display:none;overflow:hidden}#veil img{width:100%;height:100%;object-fit:cover;object-position:top}
+#note{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:20;background:var(--ink);color:#fff;padding:14px 22px 12px;border-radius:10px;font-weight:550;width:max-content;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s;opacity:0;transform:translateY(12px);pointer-events:none}#note.on{opacity:1;transform:none}
+@media(max-width:620px){#bar{padding:0 6px}#bar .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#bar strong{font-size:17px;min-width:0}#bar button{padding:2px 4px 0;min-width:38px}#bar .btn{padding:2px 12px 0;font-size:16px}#bar .btn svg{display:none}}
+</style>
+<section id="stage" aria-label="Design"><div id="bar"><div><button id="home-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="t">All designs</span></button></div>
+<div><button id="prev" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="tname" aria-live="polite"></strong><button id="next" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div><a class="btn cv" href="#resume">Résumé<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></a></div></div></section>
+<div id="veil" aria-hidden="true"></div><div id="note" role="status"></div>
+<script src="data.js"></script><script src="themes.js"></script><script src="resume.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],CALM=matchMedia('(prefers-reduced-motion: reduce)').matches,esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const prof=`<a href="${ME.github}" target="_blank" rel="noopener">GitHub</a><a href="${ME.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
+$('#lk').innerHTML=$('#lk2').innerHTML=prof;$('#lk').querySelectorAll('a').forEach(a=>a.classList.add('x'));$('#mail').href='mailto:'+ME.email;$('#mail').textContent=ME.email;$('#open').textContent='Open to '+ME.open.join(', ')+'.';
+$('#four').innerHTML=[['profile','I’m hiring','Roles, projects and results.'],['brief','I have two minutes','One page, nothing extra.'],['systems','I’m an engineer','How the things I build work.'],['port','Show me something fun','A 3D harbour with a crane.']].map(([i,a,b])=>`<li><a href="#${i}"><b>${a}</b><i>${b}</i><img src="shots/${i}.jpg" alt=""></a></li>`).join('');
+$('#gal').innerHTML=THEMES.map((t,i)=>`<li data-k="${t.k}"><a href="#${t.id}" style="--c:${t.c}"><span class="sh"><picture><source media="(max-width:620px)" srcset="shots/${t.id}-s.jpg"><img src="shots/${t.id}.jpg" alt="" width="960" height="600" ${i>2?'loading="lazy"':''}></picture></span><b>${t.name}</b><p>${t.line}</p></a></li>`).join('');
+const KS=['Everything','Professional','Technical','Editorial','Colourful','Interactive'];$('#bar-f').innerHTML=KS.map((k,i)=>`<button aria-pressed="${!i}">${k}</button>`).join('');
+$('#bar-f').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#bar-f button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=()=>$$('#gal li').forEach(l=>l.hidden=b.textContent!=='Everything'&&!l.dataset.k.split(' ').includes(b.textContent));document.startViewTransition&&!CALM?document.startViewTransition(f):f()};
+$('#pj').innerHTML=ME.projects.map(p=>`<article><h3>${p.name}</h3><p class="w">${p.what}</p><p class="k">${p.kind}</p><ul>${p.work.map(w=>`<li>${esc(w[0])}</li>`).join('')}</ul><div class="tg">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div></article>`).join('');
+$('#ex').innerHTML=ME.jobs.map(j=>`<li><p class="w">${j.when}</p><div><h3>${esc(j.co.replace(' Pvt. Ltd.',''))}</h3><p class="r">${esc(j.title+(j.client?', for '+j.client:''))}</p></div><p>${esc(j.id==='prescient'?'Frontend, backend and conversion services for Showpad Content Hub, on a 14-member team.':j.gist)}</p></li>`).join('');
+$('#two').innerHTML=ME.skills.filter(s=>/Languages|Backend|Data|Cloud/.test(s[0])).map(([a,s])=>`<div><b>${a}</b><p>${s.map(esc).join(', ')}</p></div>`).join('');
+if(!CALM&&matchMedia('(hover:hover)').matches){const bs=$$('.bit');$('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;bs.forEach((b,i)=>b.style.transform=`translate(${x*(i%2?-26:22)}px,${y*(i?-20:18)}px)`);$('.sunny').style.transform=`translate(${x*-18}px,${y*-10}px)`})}
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+// ---- Résumé. A real file downloads as is; otherwise the PDF is built from data.js and handed over.
+let nt,saver=null,saverP=window.claude?.use?window.claude.use('downloads').then(d=>saver=d).catch(()=>null):Promise.resolve(null),busy=0;
+const say=(t,ms=3200)=>{$('#note').textContent=t;$('#note').classList.add('on');clearTimeout(nt);if(ms)nt=setTimeout(()=>$('#note').classList.remove('on'),ms)};
+async function resume(){if(busy)return;busy=1;const name='Abhay-Narvade-Resume.pdf';try{say('Preparing the PDF…',0);const b=await buildResume();
+  if(window.claude?.use){const d=saver||await Promise.race([saverP,new Promise(r=>setTimeout(()=>r(null),6000))]);if(!d)throw 0;await d.save({filename:name,data:b})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}say('Résumé downloaded')}
+  catch(e){console.warn('resume',e);say('The download didn’t go through. Email me and I’ll send it: '+ME.email,6500)}busy=0}
+if(ME.resume)$$('a.cv').forEach(a=>{a.href=ME.resume;a.download='Abhay-Narvade-Resume.pdf'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.classList.contains('cv')){e.preventDefault();resume();return}const id=a.getAttribute('href').slice(1);if(THEMES.some(t=>t.id===id))return;e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:CALM?'auto':'smooth'})});
+addEventListener('message',e=>{if(e.data?.want==='resume'&&e.source===$('#stage iframe')?.contentWindow)resume()});
 
-  <!-- Font awesome cdn  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-</head>
-
-<body>
-  <header>
-    <nav>
-      <input type="checkbox" id="check" />
-      <label for="check" class="checkbutton">
-        <i class="fa-solid fa-bars"></i>
-      </label>
-
-      <label for="navbarimg" class="logo">
-        <img src="./img/IMG_0414 (1).webp" alt="" id="navbarimg" />
-        <span>Abhay Narvade</span></label>
-      <ul>
-        <li class="a"><a href="#home">Home</a></li>
-
-        <li><a href="#MySkill">MySkill</a></li>
-        <li><a href="#Contact">Contact</a></li>
-        <li><a href="#Connectwithme">Connectwithme</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main class="container-fluid">
-    <div class="container" id="home">
-      <div class="row justify-content-center mt-5">
-        <div class="col-md-5 second">
-          <div class="home-img">
-            <img src="./img/IMG_0414 (1).webp" alt="" />
-          </div>
-        </div>
-      </div>
-
-      <div class="row justify-content-center">
-        <div class="col-md-8">
-          <div>
-            <h1 class="text-center mt-3">Hi , I'm Abhay Narvade</h1>
-          </div>
-          <div>
-            <p>
-              Welcome to our digital domain, where the synergy of design and functionality awaits your exploration. As a
-              web developer passionate about coding and design precision, I'm excited to guide you through a
-              meticulously crafted online experience. Our commitment revolves around delivering tailored, high-quality
-              web solutions that cater to the distinctive requirements of each project. Navigating the languages
-              powering the web - HTML, CSS, and JavaScript - I specialize in seamlessly integrating responsive and
-              dynamic elements into our online fabric. From thoughtfully designed interfaces to harmoniously integrated
-              features, every detail is meticulously considered to elevate your digital journey.
-            </p>
-
-            <p class="mb-5">
-              Beyond the frontend, my expertise extends to the backend, where Java and its frameworks come to life.
-              Whether constructing robust web applications or delving into microservices architecture intricacies, the
-              aim is to exceed modern web development expectations. Feel free to explore, interact with confidence, and
-              discover a web experience crafted to be as unique and dynamic as you are. Welcome to a space where design
-              meets functionality, and innovation converges with creativity. Enjoy your visit!
-            </p>
-          </div>
-
-
-        </div>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-md-10">
-          <div class="text-center">
-            <h1 class=" my-5">Project</h1>
-           <p >
-            <h3>Sidereal Automation</h3>
-            <br>
-            Explore Sidereal Automation Company's website, meticulously built with HTML, CSS, JavaScript, Bootstrap, and jQuery. Experience innovation and seamless integration for a dynamic, user-friendly platform that reflects our commitment to excellence. <a href="https://sidereal-automation.co.in/" target="_blank">Click here</a>  to see
-           </p> 
-           <p >
-            <h3>VR Automation</h3>
-            <br>
-            Incorporating HTML, CSS, JavaScript, and Bootstrap, I leveraged my skills to develop an immersive website for VR Automation Company. My expertise drove the creation of a dynamic and visually appealing online presence.<a href="https://vrautomationpune.com/" target="_blank">Click here</a>  to see
-           </p> 
-           <p >
-            <h3>Chat Room</h3>
-            <br>
-            I harnessed the power of Java and Spring Boot, integrating WebSocket and jQuery with SockJS and StompJS to craft a robust chat room application for my project. The result is a seamless, real-time communication platform.<a href="https://github.com/AbhayNarvade/chat.git" target="_blank">Click here</a>  to see
-           </p> 
-          
-          </div>
-       
-
-      
-        </div>
-
-
-      </div>
-    </div>
-
-    <div class="container mt-5" id="MySkill">
-      <div class="row justify-content-center">
-        <div class="col-md-5">
-          <h1 class="text-center">My Skill</h1>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-md-6 mt-5">
-          <h4 class="text-center">Front-End</h4>
-          <div class="skill-box">
-            <span class="title">HTML</span>
-
-            <div class="skill-bar html">
-              <span class="skill-per">
-                <span class="progress"> 90%</span>
-              </span>
-            </div>
-
-            <span class="title">CSS</span>
-
-            <div class="skill-bar CSS">
-              <span class="skill-per">
-                <span class="progress"> 80%</span>
-              </span>
-            </div>
-
-            <span class="title">JS</span>
-
-            <div class="skill-bar JS">
-              <span class="skill-per">
-                <span class="progress"> 85%</span>
-              </span>
-            </div>
-
-            <span class="title">Bootstrap</span>
-
-            <div class="skill-bar bootstrap">
-              <span class="skill-per">
-                <span class="progress"> 95%</span>
-              </span>
-            </div>
-
-            <span class="title">Angular</span>
-
-            <div class="skill-bar Angular">
-              <span class="skill-per">
-                <span class="progress"> 70%</span>
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <h4 class="text-center mt-5">Back-End</h4>
-
-          <div class="skill-box">
-            <span class="title">JAVA</span>
-
-            <div class="skill-bar JAVA">
-              <span class="skill-per">
-                <span class="progress"> 90%</span>
-              </span>
-            </div>
-
-            <span class="title">JDBC</span>
-
-            <div class="skill-bar JDBC">
-              <span class="skill-per">
-                <span class="progress"> 80%</span>
-              </span>
-            </div>
-
-            <span class="title">servlet</span>
-
-            <div class="skill-bar servlet">
-              <span class="skill-per">
-                <span class="progress"> 85%</span>
-              </span>
-            </div>
-
-            <span class="title">JSP</span>
-
-            <div class="skill-bar JSP">
-              <span class="skill-per">
-                <span class="progress"> 70%</span>
-              </span>
-            </div>
-
-            <span class="title">Hibernate</span>
-
-            <div class="skill-bar Hibernate">
-              <span class="skill-per">
-                <span class="progress"> 80%</span>
-              </span>
-            </div>
-
-            <span class="title">Spring </span>
-
-            <div class="skill-bar Spring">
-              <span class="skill-per">
-                <span class="progress"> 75%</span>
-              </span>
-            </div>
-
-            <span class="title">Spring Boot </span>
-
-            <div class="skill-bar Spring_Boot">
-              <span class="skill-per">
-                <span class="progress"> 95%</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="container" id="Contact">
-      <div class="row justify-content-center">
-        <div class="col-md-5 mt-5">
-          <h1 class="text-center mb-4">Contact</h1>
-          <form action="https://formspree.io/f/mdoqgogl" method="POST" id="contactform">
-            <div class="form-floating mb-3">
-              <input type="text" class="form-control" id="floatingInput" placeholder="Name" required name="Name" />
-              <label for="floatingInput"> Name</label>
-            </div>
-            <div class="form-floating mb-3">
-              <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" required
-                name="email" />
-              <label for="floatingInput">Email address</label>
-            </div>
-            <div class="form-floating mb-3">
-              <input type="text" class="form-control" id="floatingPassword" placeholder="Subject" required
-                name="Subject" />
-              <label for="floatingPassword">Subject</label>
-            </div>
-            <div class="form-floating mb-3">
-              <input type="text" class="form-control" id="floatingPassword" placeholder="Message" required
-                name="Message" />
-              <label for="floatingPassword">Message</label>
-            </div>
-            <div class="text-center">
-              <button type="submit" class="btn btn-primary p-2">
-                submit
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <div class="container" id="Connectwithme">
-      <div class="row justify-content-center">
-        <div class="col-md-6">
-          <h1 class="text-white text-center my-4">Connect with me</h1>
-          <div class="sociallogos">
-            <a href="https://github.com/AbhayNarvade" target="_blank"><i
-                class="fa-brands fa-square-github github"></i></a>
-
-            <a href="https://www.linkedin.com/in/abhay-narvade-587470233/" target="_blank"> <i
-                class="fa-brands fa-linkedin" style="color: #74C0FC;"></i></i></a>
-
-            <a href="https://www.instagram.com/mr_abhay_narvade/" target="_blank"> <i
-                class="fa-brands fa-square-instagram instagram"></i></a>
-
-            <a href="https://wa.link/8hy0or" target="_blank"> <i class="fa-brands fa-square-whatsapp"
-                style="color: #16d44f;"></i></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-    crossorigin="anonymous"></script>
-  <script src="script.js"></script>
-</body>
-
-</html>
+// ---- Opening a design: its picture grows out of the gallery to fill the screen, then the real page takes over.
+const veil=$('#veil');let cur='',turn=0,dir=0,y=0,from=null;
+document.addEventListener('click',e=>{const a=e.target.closest('.gal a,.four a');from=a&&(a.querySelector('.sh')||a)},true);
+const an=(e,f,ms)=>CALM?0:e.animate(f,{duration:ms,easing:'cubic-bezier(.6,0,.15,1)',fill:'both'}).finished;
+async function show(){
+  const id=location.hash.slice(1),t=THEMES.find(t=>t.id===id),me=++turn;if((t?t.id:'')===cur)return;
+  veil.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  if(t){const small=innerWidth<=620,r=!cur&&from&&from.getBoundingClientRect(),vis=r&&r.bottom>0&&r.top<innerHeight;if(!cur)y=scrollY;from=null;
+    veil.style.cssText='display:block;background:'+t.c;veil.innerHTML=vis?`<img src="shots/${t.id}${small?'-s':''}.jpg" alt="">`:'';
+    const f0=vis?`inset(${Math.max(0,r.top)}px ${innerWidth-r.right}px ${Math.max(0,innerHeight-r.bottom)}px ${r.left}px round 12px)`:dir<0?'inset(0 100% 0 0)':'inset(0 0 0 100%)';
+    if(vis)an(veil.firstChild,[{opacity:1},{opacity:1,offset:.35},{opacity:0}],560);
+    await an(veil,[{clipPath:f0},{clipPath:'inset(0 0 0 0 round 0px)'}],vis?560:420);if(me!==turn)return;
+    cur=t.id;$('#stage iframe')?.remove();$('#stage').classList.add('on');$('#home').inert=true;document.documentElement.style.overflow='hidden';$('#tname').textContent=t.name;document.title=t.name+' | Abhay Narvade, Software Engineer';
+    const f=document.createElement('iframe');f.title=t.name;f.allow='autoplay; clipboard-write; fullscreen';f.src=t.id+'.html';await new Promise(k=>{f.onload=k;setTimeout(k,4000);$('#stage').append(f)});if(me!==turn)return;f.focus();
+    await an(veil,[{opacity:1},{opacity:0}],260);if(me===turn)veil.style.display='none'}
+  else{cur='';$('#stage').classList.remove('on');$('#stage iframe')?.remove();$('#home').inert=false;document.documentElement.style.overflow='';veil.style.display='none';document.title='Abhay Narvade, Software Engineer';if(!id)scrollTo({top:y||$('#designs').offsetTop,behavior:'instant'})}
+  dir=0}
+const step=d=>{dir=d;const i=THEMES.findIndex(t=>t.id===cur);location.hash=THEMES[(i+d+THEMES.length)%THEMES.length].id};
+$('#home-b').onclick=()=>location.hash='';$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#pick').onclick=()=>location.hash=THEMES[Math.random()*THEMES.length|0].id;
+addEventListener('hashchange',show);if(THEMES.some(t=>'#'+t.id===location.hash))show();
+}
+</script></body></html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Query | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=VT323&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--g:#1f7a4d;--k:#1c2b24}body{background:#1f7a4d;color:#fff;font-family:Figtree,system-ui,sans-serif}
+.in{max-width:1080px;margin:auto;padding:0 16px}header{padding:48px 0 24px}h1{font:400 clamp(58px,11vw,128px)/.8 VT323,monospace}header p{font-size:19px;max-width:36em;margin-top:16px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;background:#0d3a25;border-radius:10px 10px 0 0;padding:14px;gap:12px}
+textarea{border:0;background:none;resize:none;font:400 24px/1.25 VT323,monospace;color:#d6ffe4;padding:8px;width:100%;height:78px}
+form button{align-self:stretch;min-width:92px;border:0;border-radius:8px;background:#ffcf4a;color:#1c2b24;font-weight:750;font-size:18px}form button:hover{background:#ffe08a}form button:active{transform:translateY(2px)}
+.pre{background:#0d3a25;display:flex;gap:8px;overflow-x:auto;padding:0 14px 14px;scrollbar-width:none}.pre button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #58a37e;background:none;color:#fff;font-size:16px}.pre button:hover{background:#15553a}
+.slot{height:16px;background:#071f14;border-radius:0 0 8px 8px;position:relative;z-index:2}#head{position:absolute;top:2px;left:0;width:46px;height:20px;border-radius:4px;background:#ffcf4a}
+#paper{margin:-4px 10px 0;--h:28px;color:var(--k);font:400 21px/var(--h) VT323,monospace;padding:28px 40px 56px;min-height:420px;position:relative;
+background:radial-gradient(circle at 16px 14px,#1f7a4d 6px,#0000 6.6px) 0 0/32px 28px repeat-y,radial-gradient(circle at 16px 14px,#1f7a4d 6px,#0000 6.6px) 100% 0/32px 28px repeat-y,linear-gradient(90deg,#fdfefb 32px,#0000 0 calc(100% - 32px),#fdfefb 0),repeating-linear-gradient(#fdfefb 0 56px,#d3f0dc 56px 112px)}
+#paper div{white-space:pre-wrap;overflow-wrap:anywhere;min-height:var(--h)}#paper .q{color:#0a6b3c}#paper .er{color:#b3161f}
+.race{padding:64px 0 88px}h2{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;max-width:18em}.race>p{margin:12px 0 26px;max-width:38em}
+.lane{display:grid;grid-template-columns:52px minmax(0,1fr) 62px;align-items:center;gap:8px;font-weight:700;margin:6px 0 4px}.tr{height:22px;border-radius:11px;background:#0d3a25;position:relative}.tr i{position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:9px;background:#ffcf4a}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:18px}.cap b{font-variant-numeric:tabular-nums}
+.go{min-height:52px;padding:0 26px;border:0;border-radius:8px;background:#fff;color:#0d3a25;font-weight:750;font-size:18px;margin-top:28px}
+footer{background:#0d3a25;padding:40px 0 64px}footer .l{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:18px;margin-top:10px}
+@media(max-width:600px){#paper{margin:-4px 4px 0;font-size:20px;padding:28px 36px 56px}textarea{font-size:21px;height:86px}form button{min-width:70px}}
+</style></head><body><div class="in">
+<header><h1>Abhay Narvade</h1><p>Software engineer, normalised into five tables: jobs, work, skills, projects and education. Write a query, or run one of these.</p><div class="cvhere" style="--cb:#fff;--cc:#0d3a25;margin-top:18px"></div></header>
+<form id="f"><textarea id="q" aria-label="SQL query" spellcheck="false" autocapitalize="off">SELECT company, start, months FROM jobs ORDER BY start DESC</textarea><button>Run</button></form>
+<div class="pre" id="pr"></div><div class="slot"><div id="head"></div></div><div id="paper" role="log" aria-label="Printed results"></div>
+<section class="race"><h2>One batched query beats a queue of small ones</h2><p>At Prescient I replaced repeated database queries in a backend API with one batched approach using SQL JOINs. This is the idea, with 24 made-up rows, not the real numbers.</p>
+<div class="cap"><span>A query for every row</span><b id="c1">0 trips</b></div><div class="lane"><span>App</span><div class="tr"><i id="d1"></i></div><span>MySQL</span></div>
+<div class="cap"><span>One query with a JOIN</span><b id="c2">0 trips</b></div><div class="lane"><span>App</span><div class="tr"><i id="d2"></i></div><span>MySQL</span></div>
+<button class="go" id="go">Race them</button></section></div>
+<footer><div class="in"><h2>Connection details</h2><div class="l" id="l"></div></div></footer>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+$('#l').innerHTML=links();
+const DB={
+ jobs:ME.jobs.map(j=>({id:j.id,company:j.co,title:j.title,client:j.client||null,start:j.from,end:j.to,months:months(j)})),
+ work:ME.jobs.flatMap(j=>j.work.map(w=>({job_id:j.id,line:w[0]}))),
+ skills:ME.skills.flatMap(([a,s])=>s.map(n=>({name:n,area:a}))),
+ projects:ME.projects.map(p=>({id:p.id,name:p.name,what:p.what,context:p.kind,stack:p.stack.join(', '),why:p.why})),
+ education:[{degree:ME.edu.deg,university:ME.edu.at,completed:ME.edu.when,cgpa:8.05}]};
+const PRE=[['Career',"SELECT company, start, months FROM jobs ORDER BY start DESC"],['What I did at Showpad',"SELECT j.client, w.line FROM work w JOIN jobs j ON w.job_id = j.id WHERE j.client = 'Showpad'"],['Skills by area',"SELECT area, COUNT(*) FROM skills GROUP BY area ORDER BY count DESC"],['Backend skills',"SELECT name FROM skills WHERE area = 'Backend'"],['Projects',"SELECT name, what, stack FROM projects"],['Adhub',"SELECT * FROM projects WHERE name = 'Adhub'"],['ProSlot',"SELECT * FROM projects WHERE name = 'ProSlot'"],['Education',"SELECT * FROM education"],['Show tables','SHOW TABLES'],['Drop table','DROP TABLE jobs']];
+$('#pr').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const K='(?!join\\b|where\\b|order\\b|group\\b|limit\\b|on\\b)',RX=new RegExp('^select (distinct )?(.+?) from (\\w+)(?: (?:as )?'+K+'(\\w+))?(?: (?:inner )?join (\\w+)(?: (?:as )?'+K+'(\\w+))? on ([\\w.]+) ?= ?([\\w.]+))?(?: where (.+?))?(?: group by ([\\w.]+))?(?: order by ([\\w.]+)(?: (asc|desc))?)?(?: limit (\\d+))?$','i');
+function run(sql){
+ const s=sql.trim().replace(/;$/,'').replace(/\s+/g,' ');
+ if(/^show tables$/i.test(s))return Object.keys(DB).map(t=>({table:t,rows:DB[t].length}));
+ let m=s.match(/^desc(?:ribe)? (\w+)$/i);if(m){const t=DB[m[1].toLowerCase()];if(!t)throw`Table '${m[1]}' doesn't exist. Try SHOW TABLES.`;return Object.keys(t[0]).map(c=>({column:c}))}
+ if(/^(drop|delete|truncate|update|insert|alter|create)/i.test(s))throw'Access denied. This career is read-only, and backed up.';
+ m=s.match(RX);if(!m)throw"I can't read that. Try: SELECT name FROM skills WHERE area = 'Backend'";
+ const [,dis,cols,t1,a1,t2,a2,l,r,wh,gb,ob,dir,lim]=m,tab=n=>{const t=DB[n.toLowerCase()];if(!t)throw`Table '${n}' doesn't exist. Try SHOW TABLES.`;return t};
+ const wrap=(row,t,a)=>{const o={};for(const k in row){o[k]=row[k];o[(a||t).toLowerCase()+'.'+k]=row[k]}return o};
+ let R=tab(t1).map(x=>wrap(x,t1,a1));
+ const get=(o,c)=>{c=c.toLowerCase();if(!(c in o))throw`Unknown column '${c}'. Try DESCRIBE ${t1}.`;return o[c]};
+ if(t2){const Q=tab(t2).map(x=>wrap(x,t2,a2));R=R.flatMap(x=>Q.map(y=>({...y,...x})).filter(o=>get(o,l)===get(o,r)))}
+ const lit=v=>{v=v.trim();const q=v.match(/^['"](.*)['"]$/);return q?q[1]:isNaN(v)?v:+v};
+ if(wh)for(const c of wh.split(/ and /i)){const w=c.trim().match(/^([\w.]+) ?(<=|>=|<>|!=|=|<|>| like | is not null| is null) ?(.*)$/i);if(!w)throw`I can't read the condition: ${c}`;const op=w[2].trim().toLowerCase(),v=lit(w[3]||'');
+  R=R.filter(o=>{let x=get(o,w[1]);if(op==='is null')return x==null;if(op==='is not null')return x!=null;if(x==null)return false;let y=v;if(typeof x==='string'){x=x.toLowerCase();y=String(v).toLowerCase()}
+   return op==='='?x===y:op==='!='||op==='<>'?x!==y:op==='<'?x<y:op==='>'?x>y:op==='<='?x<=y:op==='>='?x>=y:new RegExp('^'+y.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$').test(x)})}
+ const C=cols.split(',').map(c=>c.trim()),agg=C.some(c=>/\(/.test(c))||gb;
+ const pick=(g)=>{const o={},f=g[0]||{};for(const c of C){const a=c.match(/^(count|sum|max|min)\((.+)\)$/i);if(c==='*'){for(const k in f)if(!k.includes('.'))o[k]=f[k]}
+  else if(a){const n=a[1].toLowerCase(),v=a[2]==='*'?[]:g.map(x=>get(x,a[2]));o[n]=n==='count'?g.length:n==='sum'?v.reduce((p,q)=>p+q,0):v.sort((p,q)=>p>q?1:-1)[n==='max'?v.length-1:0]}
+  else if(g.length)o[c.split('.').pop().toLowerCase()]=get(f,c)}return o};
+ const sort=(X,k)=>X.sort((a,b)=>{const x=get(a,k)??'',y=get(b,k)??'';return(x>y?1:x<y?-1:0)*(/desc/i.test(dir)?-1:1)});
+ if(agg){const G=new Map;if(!gb)G.set(0,R);else for(const x of R){const k=get(x,gb);G.has(k)?G.get(k).push(x):G.set(k,[x])}R=[...G.values()].map(pick);if(ob)sort(R,ob)}else{if(ob)sort(R,ob);R=R.map(x=>pick([x]))}
+ if(dis)R=[...new Map(R.map(x=>[JSON.stringify(x),x])).values()];return lim?R.slice(0,+lim):R}
+const paper=$('#paper'),head=$('#head');
+function chars(){const s=document.createElement('span');s.textContent='M'.repeat(20);s.style.cssText='position:absolute;visibility:hidden';paper.append(s);const w=s.getBoundingClientRect().width/20,c=getComputedStyle(paper);s.remove();return Math.floor((paper.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))/w)-1}
+const cut=(t,n)=>{const o=[];let l='';for(let w of String(t).split(' ')){while(w.length>n){if(l){o.push(l);l=''}o.push(w.slice(0,n));w=w.slice(n)}if((l+' '+w).trim().length>n){o.push(l);l=w}else l=(l+' '+w).trim()}o.push(l);return o};
+function table(R){const W=chars();if(!R.length)return['(no rows)'];const c=Object.keys(R[0]),v=x=>x==null?'NULL':String(x),w=c.map(k=>Math.max(k.length,...R.map(r=>v(r[k]).length)));let tot=()=>w.reduce((a,b)=>a+b+2,0);
+ while(tot()>W){const i=w.indexOf(Math.max(...w));w[i]--;if(w[i]<Math.max(9,W*.26))break}
+ if(tot()>W){return R.flatMap((r,i)=>[...(i?['']:[]),...c.flatMap(k=>{const L=cut(v(r[k]),W-2);return[k.toUpperCase(),...L.map(x=>'  '+x)]})])}
+ const row=(a,p)=>{const L=a.map((x,i)=>cut(x,w[i])),h=Math.max(...L.map(x=>x.length));return Array.from({length:h},(_,y)=>L.map((x,i)=>(x[y]||'').padEnd(w[i])).join('  '))};
+ return[...row(c.map(x=>x.toUpperCase())),w.map(n=>'-'.repeat(n)).join('  '),...R.flatMap(r=>row(c.map(k=>v(r[k]))))]}
+let job=0;async function print(sql){
+ const me=++job;paper.innerHTML='';const t0=performance.now();let L,cls='';try{const R=run(sql);L=[...table(R),'',`${R.length} row${R.length===1?'':'s'} in ${(performance.now()-t0).toFixed(1)} ms`]}catch(e){if(typeof e!=='string')throw e;L=cut('ERROR: '+e,chars());cls='er'}
+ const all=[...cut('> '+sql.trim().replace(/\s+/g,' '),chars()).map(t=>[t,'q']),['',''],...L.map(t=>[t,cls])];let i=0;
+ for(const [t,c] of all){if(me!==job)return;const d=document.createElement('div');d.className=c;d.textContent=t;paper.append(d);
+  if(!CALM){const x=(i++%2?0:1)*(paper.clientWidth-46);head.style.transition='transform .07s linear';head.style.transform=`translateX(${x}px)`;d.animate([{clipPath:i%2?'inset(0 100% 0 0)':'inset(0 0 0 100%)'},{clipPath:'inset(0)'}],70);await wait(all.length>34?34:62)}}}
+$('#f').onsubmit=e=>{e.preventDefault();print($('#q').value)};$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();print(e.target.value)}};
+$('#pr').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value=PRE[b.dataset.i][1];print($('#q').value)}};document.fonts.load('21px VT323').finally(()=>print($('#q').value));
+let rc=0;async function race(){const me=++rc;const lane=async(d,c,n,ms)=>{const w=d.parentNode.clientWidth-18;for(let i=1;i<=n;i++){c.textContent=i+(i>1?' trips':' trip');if(!CALM)await d.animate([{transform:'none'},{transform:`translateX(${w}px)`},{transform:'none'}],{duration:ms,easing:'ease-in-out'}).finished;if(me!==rc)return}c.textContent=n+(n>1?' trips':' trip')+', done'};
+ await Promise.all([lane($('#d1'),$('#c1'),25,210),lane($('#d2'),$('#c2'),1,520)])}
+$('#go').onclick=race;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();race()}},{threshold:.6}).observe($('.lane'));
+}
+</script></body></html>

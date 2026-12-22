@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat | Abhay Narvade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--w:#4a0e2a;--s:#f79a1c}html,body{height:100%}
+body{background:var(--s);color:#2d1020;font:500 18px/1.4 'Baloo 2',system-ui,sans-serif;overflow:hidden}
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:860px;margin:auto}
+header{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;position:relative;z-index:2}header img{width:60px;height:60px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+h1{font-size:27px;line-height:1.05;font-weight:800}header p{font-size:16px;line-height:1.25}
+#log{overflow-y:auto;overscroll-behavior:contain;padding:12px 18px 20px;display:flex;flex-direction:column;gap:7px}
+.b{max-width:min(82%,540px);padding:11px 17px;border-radius:22px;align-self:flex-start;background:#fff;transform-origin:0 100%;animation:pop .32s cubic-bezier(.2,1.5,.4,1);overflow-wrap:anywhere}
+.b.me{align-self:flex-end;background:var(--w);color:#fff;transform-origin:100% 100%;border-bottom-right-radius:6px}.b.him{border-bottom-left-radius:6px}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.b h3{font-size:21px;line-height:1.15;font-weight:800}.b .t{color:#8a3b10;font-weight:600}.b li{padding:5px 0;border-top:1.5px solid #f3e1cf;line-height:1.35}.b li:first-child{border:0}.b ul{margin-top:6px}
+.b img{border-radius:14px;width:240px}.b a{display:block;font-weight:700;padding:5px 0}.b.me+.him,.him+.me{margin-top:9px}
+.ty{display:flex;gap:6px;padding:17px 20px}.ty i{width:9px;height:9px;border-radius:50%;background:#c77916;animation:hop .9s infinite}.ty i:nth-child(2){animation-delay:.14s}.ty i:nth-child(3){animation-delay:.28s}@keyframes hop{30%{transform:translateY(-7px)}60%{transform:none}}
+.bot{padding:6px 0 14px}#q{display:flex;gap:8px;overflow-x:auto;padding:4px 18px 10px;scrollbar-width:none}#q button{flex:none;min-height:44px;padding:0 18px;border:2px solid var(--w);border-radius:99px;background:none;font-weight:700;color:var(--w)}#q button:hover{background:var(--w);color:#fff}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 18px}input{min-height:54px;border:0;border-radius:99px;padding:0 22px;background:#fff;font-size:18px}form button{min-width:54px;min-height:54px;border:0;border-radius:50%;background:var(--w);color:#fff;display:grid;place-items:center}form button:active{transform:scale(.92)}form svg{width:24px;fill:currentColor}
+#bg{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:-1}
+@media(max-width:640px){header .cv{font-size:0!important;min-width:48px;padding:0 13px!important}header .cv::after{content:"PDF";font-size:16px}}</style></head><body><svg id="bg" aria-hidden="true"><defs><pattern id="p" width="190" height="190" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e5860a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34h30l-5 30H27zM52 40c12 0 12 16-2 16M30 24c-4-6 4-8 0-14M42 24c-4-6 4-8 0-14"/><path d="M112 24l-16 16 16 16M138 24l16 16-16 16"/><path d="M28 118c-10 0-10 0-10 11s0 11-8 11c8 0 8 0 8 11s0 11 10 11M56 118c10 0 10 0 10 11s0 11 8 11c-8 0-8 0-8 11s0 11-10 11"/><ellipse cx="128" cy="118" rx="24" ry="9"/><path d="M104 118v34c0 12 48 12 48 0v-34M104 135c0 12 48 12 48 0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<div id="app"><header><img src="photo.jpg" alt=""><div><h1>Abhay Narvade</h1><p>Software Engineer, Pune. Replies here are scripted from my résumé.</p></div><span class="cvhere" style="--cb:#4a0e2a"></span></header>
+<div id="log" role="log" tabindex="0" aria-label="Conversation"></div>
+<div class="bot"><div id="q"></div><form id="f"><input id="i" aria-label="Message" placeholder="Ask about Adhub, ProSlot, Django…" autocomplete="off" enterkeyhint="send"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20l19-8L3 4v6l12 2-12 2z"/></svg></button></form></div></div>
+<script src="data.js"></script><script src="kit.js"></script><script>
+{
+const log=$('#log'),J=i=>ME.jobs.find(j=>j.id===i),card=j=>`<h3>${esc(j.co)}</h3><p class="t">${j.title}, ${j.when}</p><ul>${j.work.map(w=>`<li>${esc(w[0])}</li>`).join('')}</ul>`;
+const [AD,P]=ME.projects,pcard=p=>`<h3>${p.name}</h3><p class="t">${p.what}. ${p.kind}.</p><ul>${p.work.map(w=>`<li>${esc(w[0])}</li>`).join('')}</ul>`,pro=pcard(P),mail=`<h3>Say hello</h3>${links()}`;
+const all=[...ME.jobs.flatMap(j=>j.work.map(w=>[w[0],w[1],j.short])),...P.work.map(w=>[w[0],w[1],'ProSlot'])],flat=ME.skills.flatMap(([a,s])=>s.map(n=>[n,a]));
+const alias={react:'React.js',reactjs:'React.js',js:'JavaScript',javascript:'JavaScript',k8s:'Kubernetes',postgres:'PostgreSQL',mongo:'MongoDB',aws:'AWS (EC2, S3, RDS, SQS)',ec2:'AWS (EC2, S3, RDS, SQS)',s3:'AWS (EC2, S3, RDS, SQS)',rest:'REST APIs',api:'REST APIs',apis:'REST APIs',jwt:'JWT authentication',tailwind:'Tailwind CSS',bootstrap:'Bootstrap 5',golang:'Go',jenkins:'Jenkins',gitlab:'GitLab CI','ci/cd':'GitLab CI',html:'HTML5',css:'CSS3',microservice:'Microservices',websocket:'WebSockets',solid:'SOLID principles',agile:'Agile/Scrum',saas:'Multi-tenant SaaS'};
+const skill=t=>{const w=t.toLowerCase().replace(/[?!,]/g,' ');for(const [n,a] of flat)if(n!=='Go'&&n!=='SQL'&&w.includes(n.toLowerCase()))return[n,a];for(const x of w.split(/\s+/).map(x=>x.replace(/\.$/,''))){if(alias[x])return flat.find(f=>f[0]===alias[x]);const f=flat.find(f=>f[0].toLowerCase()===x);if(f&&(x!=='go'||/\b(know|use|used|using|in|with|language)\b|^go\W*$/.test(w)))return f}};
+const ans=([n,a])=>{const k=n.startsWith('AWS')?'AWS':n==='Django ORM'?'Django':n,h=all.filter(x=>x[1].includes(k));if(a==='Familiar with')return[`I’m familiar with ${n}. It isn’t one of my main tools yet.`+(n==='Go'?' I work across Go services at Showpad, next to Python and PHP.':'')];return[`Yes, ${n} is on my list.`,h.length?`<h3>Where I used ${esc(k)}</h3><ul>${h.slice(0,4).map(x=>`<li><b>${esc(x[2])}:</b> ${esc(x[0])}</li>`).join('')}</ul>`:`It sits with the rest of my ${a.toLowerCase()} skills: ${esc(ME.skills.find(s=>s[0]===a)[1].join(', '))}.`]};
+const I=[
+[/r[eé]sum[eé]|\bcv\b|download|\bpdf\b/,()=>['Here you go, as a PDF:',cv()],['Your work','Projects','Contact']],
+[/\b(salary|ctc|lpa|notice|package|joining|expected)\b/,()=>['That one isn’t in this script, so ask me directly.',mail],['Your work','Skills']],
+[/hire|contact|email|mail|phone|call|reach|linkedin|github|interview/,()=>['Great, let’s talk. Email is the quickest way.',mail],['Your work','ProSlot']],
+[/showpad|prescient|\bcurrent|\bnow\b|conversion|today/,()=>['I’m on Showpad’s Content Hub, through Prescient Technologies. There are 14 of us.',card(J('prescient'))],['The query you fixed','Before that','Contact']],
+[/\bquer|optimi|latency|\bfast\b|n\+1|\bjoins?\b/,()=>['A backend API was asking the database the same kind of question again and again.','I replaced the repeated queries with one batched approach using SQL JOINs, and removed the ones it didn’t need.'],['Showpad','Adhub','Contact']],
+[/ergobite|unopim|laravel site|before that/,()=>['Three months, one live client website, built and deployed on my own.',card(J('ergobite'))],['Adhub','ProSlot']],
+[/adhub|ad hub|whatsapp|facebook/,()=>['Three of us built Adhub from an empty repo.',pcard(AD)],['Social Media Chanakya','ProSlot','Contact']],
+[/chanakya|social media/,()=>['My longest stay so far, and where Adhub was built.',card(J('smc'))],['Adhub','First job','Contact']],
+[/exela|first job|data entry|\bstart(ed)?\b/,()=>['I started in data entry, and moved into engineering in September 2022.',card(J('exela'))],['Adhub','Education']],
+[/projects?\b(?!.*proslot)/,()=>['Two to show you:',`<ul>${ME.projects.map(p=>`<li><b>${p.name}</b><br>${p.what}. ${p.kind}.</li>`).join('')}</ul>`],['Adhub','ProSlot','Contact']],
+[/proslot|booking|appointment|\bside\b/,()=>[P.why,pro],['Django','Redis','Contact']],
+[/educat|degree|college|university|stud(y|ied)|bca|cgpa|certif/,()=>[`${ME.edu.deg} from ${ME.edu.at}, ${ME.edu.when}. ${ME.edu.grade}.`,`I also have certifications in ${ME.certs.join(' and ')}.`],['Your work','Skills']],
+[/skill|stack|tech|tools|know\??$/,()=>['The full list:',`<ul>${ME.skills.map(([a,s])=>`<li><b>${a}:</b> ${s.map(esc).join(', ')}</li>`).join('')}</ul>`],['Django','React.js','Docker','AWS']],
+[/work|experience|career|job|compan|resume|résumé|cv/,()=>['Newest first:',`<ul>${ME.jobs.map(j=>`<li><b>${esc(j.co)}</b><br>${j.when}. ${esc(j.gist)}</li>`).join('')}</ul>`],['Showpad','Projects','Contact']],
+[/\bwhere\b|location|\blive\b|remote|relocat|\bcity\b|pune|mumbai|bangalore/,()=>[`I’m in Pune, and open to ${ME.open.join(', ')}.`],['Your work','Contact']],
+[/photo|\blook\b|\bface\b|selfie|\bpics?\b/,()=>['<img src="photo.jpg" alt="Abhay in a maroon sequinned kurta, with string lights behind him">','That’s me.'],['Your work','Contact']],
+[/who|about|yourself|you\??$/,()=>[esc(ME.about)],['Your work','Skills','Photo']],
+[/\bbot\b|\bai\b|real|script/,()=>['Not live and not an AI. It’s a small script I can answer for, because it only says what’s on my résumé.'],['Your work','Contact']],
+[/thank|bye|cool|nice|great|good/,()=>['Thank you! If you’d like to carry on for real, my email is open.',mail],['Your work','ProSlot']],
+[/^(hi|hey|hello|yo|namaste|namaskar|नमस्)/,()=>['नमस्कार! What would you like to know?'],['Your work','Skills','Projects','Contact']]];
+const near=()=>log.scrollTo({top:log.scrollHeight,behavior:CALM?'auto':'smooth'}),add=(h,c)=>{const d=document.createElement('div');d.className='b '+c;d.innerHTML=h;log.append(d);near();return d};
+const chips=a=>{$('#q').innerHTML=a.map(x=>`<button>${esc(x)}</button>`).join('');$('#q').scrollLeft=0};
+let run=0;async function reply(ms,next){const me=++run;for(const m of ms){const t=add('<span class="sr">Typing</span><i></i><i></i><i></i>','him ty');await wait(clamp(350+m.replace(/<[^>]+>/g,'').length*5,500,1300));t.remove();if(me!==run)return;const d=add(m,'him');if(d.offsetHeight>log.clientHeight*.62)log.scrollTo({top:Math.max(0,d.offsetTop-log.offsetTop-70),behavior:CALM?'auto':'smooth'});await wait(180)}if(me===run)chips(next)}
+function ask(t){t=t.trim();if(!t)return;add(esc(t),'me');const l=t.toLowerCase(),s=skill(t),hit=I.find(([r])=>r.test(l));if(s&&!(hit&&/showpad|prescient|proslot|adhub|project|query|hire|contact/.test(l)))return reply(ans(s),['Your work','ProSlot','Contact']);
+ const m=t.match(/\b(?:know|use|used|with) ([\w.+#-]+)\W*$/i);if(hit&&!(m&&/skill|who/.test(hit[0].source)&&!/^(you|yourself|me)$/i.test(m[1])))return reply(hit[1](),hit[2]);reply([m?`${esc(m[1])} isn’t on my résumé, so I won’t claim it here.`:'I don’t have a scripted answer for that. Try one of these, or email me.'],['Your work','Skills','Projects','Contact'])}
+$('#f').onsubmit=e=>{e.preventDefault();ask($('#i').value);$('#i').value=''};$('#q').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+reply(['नमस्कार, I’m Abhay.',ME.line+' Ask me anything about my work.'],['Your work','Projects','Résumé','Adhub','ProSlot','Skills','Contact']);
+}
+</script></body></html>
